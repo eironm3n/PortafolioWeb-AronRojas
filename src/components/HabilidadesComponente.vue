@@ -23,30 +23,14 @@ import iconPowershell from '/src/components/icons/powershell.svg';
 
 import { ref } from 'vue';
 
+// Niveles: Uso profesional (en el trabajo), Intermedio, En proyectos propios y Básico; en geociencia,
+// el rol (Soporte L1/L2). Grupos de infraestructura primero, que es el perfil.
 const habilidades = ref([
-  {
-    id: 6, nombre: 'Soporte y gestión del servicio', habilidades: [
-      { id: 1, nombre: 'ServiceNow', nivel: 'Uso profesional', icono: null },
-      { id: 2, nombre: 'Jira / InVgate / Redmine', nivel: 'Uso profesional', icono: null },
-      { id: 3, nombre: 'SLA / gestión de incidencias', nivel: 'Aplicado', icono: null },
-      { id: 4, nombre: 'Homologación de aplicaciones', nivel: 'Aplicado', icono: null },
-      { id: 5, nombre: 'Documentación y base de conocimiento', nivel: 'Aplicado', icono: null },
-    ],
-  },
-  {
-    id: 8, nombre: 'Aplicaciones de geociencia', habilidades: [
-      { id: 1, nombre: 'Petrel y suite SLB (Studio, Ocean, Visage, Intersect)', nivel: 'Soporte L1/L2', icono: null },
-      { id: 2, nombre: 'tNavigator', nivel: 'Soporte L1/L2', icono: null },
-      { id: 3, nombre: 'CMG', nivel: 'Soporte L1/L2', icono: null },
-      { id: 4, nombre: 'Paradigm / Geolog', nivel: 'Soporte L1/L2', icono: null },
-      { id: 5, nombre: 'Sahara / QGIS', nivel: 'Soporte L1/L2', icono: null },
-    ],
-  },
   {
     id: 1, nombre: 'Cloud', habilidades: [
       { id: 1, nombre: 'AWS (EC2, instancias GPU)', nivel: 'Uso profesional', icono: iconAws },
-      { id: 2, nombre: 'Microsoft Azure (VMs, VDIs)', nivel: 'Uso profesional · curso AZ-900', icono: iconAzure },
-      { id: 3, nombre: 'Google Cloud Platform', nivel: 'Fundamentos + administración básica', icono: iconGcp },
+      { id: 2, nombre: 'Microsoft Azure (VMs, VDIs)', nivel: 'Uso profesional', icono: iconAzure },
+      { id: 3, nombre: 'Google Cloud Platform', nivel: 'Básico', icono: iconGcp },
     ],
   },
   {
@@ -60,7 +44,7 @@ const habilidades = ref([
   {
     id: 3, nombre: 'Contenedores y automatización', habilidades: [
       { id: 1, nombre: 'Docker', nivel: 'Intermedio', icono: iconDocker },
-      { id: 2, nombre: 'Kubernetes', nivel: 'Fundamentos', icono: iconK8s },
+      { id: 2, nombre: 'Kubernetes', nivel: 'Básico', icono: iconK8s },
       { id: 3, nombre: 'Bash scripting', nivel: 'Intermedio', icono: iconBash },
       { id: 4, nombre: 'PowerShell', nivel: 'Uso profesional', icono: iconPowershell },
       { id: 5, nombre: 'n8n', nivel: 'Intermedio', icono: iconN8n },
@@ -75,16 +59,34 @@ const habilidades = ref([
     ],
   },
   {
+    id: 6, nombre: 'Soporte y gestión del servicio', habilidades: [
+      { id: 1, nombre: 'ServiceNow', nivel: 'Uso profesional', icono: null },
+      { id: 2, nombre: 'Jira / InVgate / Redmine', nivel: 'Uso profesional', icono: null },
+      { id: 3, nombre: 'SLA / gestión de incidencias', nivel: 'Uso profesional', icono: null },
+      { id: 4, nombre: 'Homologación de aplicaciones', nivel: 'Uso profesional', icono: null },
+      { id: 5, nombre: 'Documentación y base de conocimiento', nivel: 'Uso profesional', icono: null },
+    ],
+  },
+  {
     id: 5, nombre: 'Lenguajes y datos', habilidades: [
       { id: 1, nombre: 'Python', nivel: 'Intermedio', icono: iconPython },
       { id: 9, nombre: 'FastAPI', nivel: 'En proyectos propios', icono: null },
       { id: 2, nombre: 'SQL', nivel: 'Intermedio', icono: iconSql },
-      { id: 3, nombre: 'JavaScript', nivel: 'Básico-intermedio', icono: iconJs },
-      { id: 4, nombre: 'Java', nivel: 'Académico', icono: iconJava },
+      { id: 3, nombre: 'JavaScript', nivel: 'Básico', icono: iconJs },
+      { id: 4, nombre: 'Java', nivel: 'Básico', icono: iconJava },
       { id: 5, nombre: 'Vue.js', nivel: 'Intermedio', icono: iconVue },
       { id: 6, nombre: 'Node.js', nivel: 'Básico', icono: iconNode },
       { id: 7, nombre: 'PostgreSQL', nivel: 'Intermedio', icono: iconPostgres },
       { id: 8, nombre: 'MySQL', nivel: 'Intermedio', icono: iconMysql },
+    ],
+  },
+  {
+    id: 8, nombre: 'Aplicaciones de geociencia', habilidades: [
+      { id: 1, nombre: 'Petrel y suite SLB (Studio, Ocean, Visage, Intersect)', nivel: 'Soporte L1/L2', icono: null },
+      { id: 2, nombre: 'tNavigator', nivel: 'Soporte L1/L2', icono: null },
+      { id: 3, nombre: 'CMG', nivel: 'Soporte L1/L2', icono: null },
+      { id: 4, nombre: 'Paradigm / Geolog', nivel: 'Soporte L1/L2', icono: null },
+      { id: 5, nombre: 'Sahara / QGIS', nivel: 'Soporte L1/L2', icono: null },
     ],
   },
   {
