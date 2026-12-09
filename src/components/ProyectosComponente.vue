@@ -169,21 +169,8 @@ onBeforeUnmount(() => ctx.revert());
   gap: 20px;
   padding: 20px;
   justify-content: center;
+  /* Quieto, como en Habilidades y Certificaciones: el movimiento distraía de las tarjetas. */
   background: var(--hoja-degrade);
-  background-size: 400% 400%;
-  animation: gradient 15s ease infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .galeria {
-    animation: none;
-  }
-}
-
-@keyframes gradient {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
 }
 
 .filtros {
@@ -260,9 +247,14 @@ onBeforeUnmount(() => ctx.revert());
   opacity: 0.85;
 }
 
+/* Texto alineado a la izquierda: las descripciones son largas y centradas cuestan leerse. */
 .proyecto-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  align-items: flex-start;
   padding: 15px;
-  text-align: center;
+  text-align: left;
 }
 
 .badge {
@@ -297,11 +289,15 @@ onBeforeUnmount(() => ctx.revert());
   font-weight: 600;
 }
 
+/* Los botones quedan abajo de todo, parejos entre tarjetas de distinto largo. */
 .proyecto-links {
   display: flex;
   flex-direction: column;
+  align-self: stretch;
   gap: 10px;
-  margin-top: 20px;
+  margin-top: auto;
+  padding-top: 20px;
+  text-align: center;
 }
 
 .proyecto-links .btn-ver-mas {

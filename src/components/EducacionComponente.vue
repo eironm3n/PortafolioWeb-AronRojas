@@ -1,13 +1,5 @@
 <script setup>
 import { ref } from 'vue';
-// Color de la etiqueta de fecha de cada hito, en orden.
-const fechaColor = [
-  {color: '#41516c'},
-  {color: '#FBCA3E', texto: '#1e1e1e'},
-  {color: '#E24A68'},
-  {color: '#1B5F8C'},
-  {color: '#4CADAD'}
-];
 const educacion = ref([
   {fecha: '2024 – 2025', title: 'Técnico Universitario en Programación', descripcion: 'UTN — Facultad Regional San Rafael, modalidad a distancia sincrónica, en paralelo al trabajo en soporte de aplicaciones e infraestructura. Cursada finalizada en diciembre de 2025; prácticas profesionalizantes realizadas en ReMASA (feb – jun 2026). Incumbencias: desarrollo en distintos lenguajes, análisis y control de sistemas informáticos, operación y programación de computadoras.'},
   {fecha: '2021', title: 'Google IT Support Professional Certificate', descripcion: 'Coursera. Fundamentos de soporte técnico de IT: troubleshooting, redes, sistemas operativos, administración de sistemas y seguridad informática. Base sobre la que se construyó el resto de la carrera.', enlace:'https://www.coursera.org/account/accomplishments/professional-cert/VGEAUBTJ5CA7', textoEnlace: 'Ver certificado'},
@@ -16,7 +8,7 @@ const educacion = ref([
 
 <template>
     <ul>
-        <li v-for="(item, index) in educacion" :key="index" v-aparecer="index % 2 ? 'derecha' : 'izquierda'" :style="{ '--fecha-color': fechaColor[index].color, '--fecha-texto': fechaColor[index].texto }">
+        <li v-for="(item, index) in educacion" :key="index" v-aparecer="index % 2 ? 'derecha' : 'izquierda'">
         <div class="fecha">{{ item.fecha }}</div>
         <h3 class="title">{{ item.title }}</h3>
         <div class="descripcion">{{ item.descripcion }}</div>
@@ -46,6 +38,10 @@ ul {
   grid-auto-columns: max-content; 
   column-gap: var(--col-gap); 
   list-style: none; 
+  /* Colores del tema: la etiqueta de fecha usa el acento, como los botones del resto del sitio. */
+  --fecha-color: var(--color-acento);
+  --fecha-texto: var(--color-sobre-acento);
+  --bgColor: var(--color-background);
   width: min(60rem, 90%);
   margin-inline: auto;
 }
@@ -55,7 +51,7 @@ ul::before {
   content: "";
   grid-column: 1; 
   grid-row: 1 / span 20; 
-  background: rgb(225, 225, 225); 
+  background: var(--color-border-hover); 
   border-radius: calc(var(--line-w) / 2); 
 }
 
@@ -80,7 +76,7 @@ ul li .fecha {
   margin-inline: calc(var(--inlineP) * -1);
   text-align: center;
   background-color: var(--fecha-color);
-  color: var(--fecha-texto, white); /* el amarillo lleva texto oscuro para que se lea */
+  color: var(--fecha-texto);
   font-size: 1.25rem;
   font-weight: 700;
   display: grid;
@@ -194,14 +190,5 @@ ul li .descripcion::before {
   ul li:nth-child(odd) .fecha {
     border-radius: 0 calc(var(--dateH) / 2) calc(var(--dateH) / 2) 0;
   }
-}
-
-/* Estilo para los créditos */
-.credits {
-  margin-top: 1rem;
-  text-align: right;
-}
-.credits a {
-  color: var(--color);
 }
 </style>

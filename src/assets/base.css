@@ -199,7 +199,8 @@ body {
     background-color 0.5s; /* Transición suave de 0.5s para el color de fondo */
   line-height: 1.6; /* Establece el espacio entre líneas del texto */
   font-family:
-    Inter, /* Fuente principal */
+    'Inter Variable', /* Fuente principal (paquete @fontsource-variable/inter, importado en main.js) */
+    Inter,
     -apple-system, /* Fuente en sistemas Apple */
     BlinkMacSystemFont, /* Fuente en sistemas Mac */
     'Segoe UI', /* Fuente en Windows */
