@@ -5,9 +5,9 @@ import { ref } from 'vue';
 // refleja en la dirección (#proyectos) para poder compartir el enlace a una hoja.
 export const hojas = [
   { id: 'experiencia', nombre: 'Experiencia' },
+  { id: 'proyectos', nombre: 'Proyectos' },
   { id: 'habilidades', nombre: 'Habilidades' },
   { id: 'certificaciones', nombre: 'Certificaciones' },
-  { id: 'proyectos', nombre: 'Proyectos' },
   { id: 'educacion', nombre: 'Educación' },
   { id: 'intereses', nombre: 'Intereses' },
 ];

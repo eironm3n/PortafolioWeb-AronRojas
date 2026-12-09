@@ -70,6 +70,13 @@
   --hoja-boton: #c2116e;
   --hoja-boton-hover: #9c0a55;
   --hoja-stack: #9c0a55;
+  /* Tarjetas sobre el degradé de las hojas (proyectos, habilidades, certificados). */
+  --hoja-tarjeta: rgba(249, 249, 249, 0.94);
+  --hoja-tarjeta-borde: #dddddd;
+  --hoja-tarjeta-titulo: #333333;
+  --hoja-tarjeta-texto: #555555;
+  /* Detrás de los íconos de habilidades: varios son negros y en oscuro se perderían. */
+  --hoja-icono-fondo: transparent;
 
   --section-gap: 160px;
 }
@@ -110,13 +117,19 @@
     --color-hero-titulo: #8fd3ff;
     --color-hero-nombre: #ffffff;
 
-    --hoja-degrade: linear-gradient(-45deg, #021526, #03346E, #6EACDA, #E2E2B6);
+    /* Sin el extremo casi blanco: en oscuro las hojas no encandilan y los títulos claros se leen. */
+    --hoja-degrade: linear-gradient(-45deg, #021526, #03346E, #1f5fa8, #6EACDA);
     --hoja-resalte: rgba(2, 151, 151, 0.96);
     --hoja-miniatura: linear-gradient(135deg, #03346E, #021526);
     --hoja-miniatura-texto: #6EACDA;
     --hoja-boton: #0062CC;
     --hoja-boton-hover: #004A99;
-    --hoja-stack: #03346E;
+    --hoja-stack: #8fd3ff;
+    --hoja-tarjeta: rgba(10, 26, 46, 0.92);
+    --hoja-tarjeta-borde: rgba(110, 172, 218, 0.3);
+    --hoja-tarjeta-titulo: aliceblue;
+    --hoja-tarjeta-texto: rgba(235, 235, 235, 0.78);
+  --hoja-icono-fondo: rgba(240, 248, 255, 0.92);
   }
 }
 
@@ -154,13 +167,19 @@
   --color-hero-titulo: #8fd3ff;
   --color-hero-nombre: #ffffff;
 
-  --hoja-degrade: linear-gradient(-45deg, #021526, #03346E, #6EACDA, #E2E2B6);
+  /* Sin el extremo casi blanco: en oscuro las hojas no encandilan y los títulos claros se leen. */
+  --hoja-degrade: linear-gradient(-45deg, #021526, #03346E, #1f5fa8, #6EACDA);
   --hoja-resalte: rgba(2, 151, 151, 0.96);
   --hoja-miniatura: linear-gradient(135deg, #03346E, #021526);
   --hoja-miniatura-texto: #6EACDA;
   --hoja-boton: #0062CC;
   --hoja-boton-hover: #004A99;
-  --hoja-stack: #03346E;
+  --hoja-stack: #8fd3ff;
+  --hoja-tarjeta: rgba(10, 26, 46, 0.92);
+  --hoja-tarjeta-borde: rgba(110, 172, 218, 0.3);
+  --hoja-tarjeta-titulo: aliceblue;
+  --hoja-tarjeta-texto: rgba(235, 235, 235, 0.78);
+  --hoja-icono-fondo: rgba(240, 248, 255, 0.92);
 }
 
 *,
