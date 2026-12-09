@@ -73,9 +73,14 @@ const misProyectos = ref([
   },
 ]);
 
-// Filtro por categoría con GSAP Flip (adaptado de "grilla-flip" de la caja de herramientas).
-const categorias = ['Todos', ...new Set(misProyectos.value.map((p) => p.categoria))];
-const filtro = ref('Todos');
+// Filtro por origen con GSAP Flip (adaptado de "grilla-flip" de la caja de herramientas). Por
+// categoría quedaban grupos de un solo proyecto; por origen se reparten parejo.
+const FILTROS = [
+  { id: 'todos', nombre: 'Todos' },
+  { id: 'propio', nombre: 'Proyectos propios' },
+  { id: 'integrador', nombre: 'Integradores UTN' },
+];
+const filtro = ref('todos');
 const celdas = ref([]);
 const galeria = ref(null);
 const ctx = gsap.context(() => {});
@@ -91,16 +96,16 @@ async function cargarFlip() {
 
 // Flip: 1) guarda posición y tamaño de cada tarjeta, 2) Vue cambia el filtro,
 // 3) anima desde el estado guardado hasta el nuevo.
-async function filtrar(categoria) {
-  if (categoria === filtro.value) return;
+async function filtrar(origen) {
+  if (origen === filtro.value) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    filtro.value = categoria;
+    filtro.value = origen;
     return;
   }
   await cargarFlip();
   const estado = Flip.getState(celdas.value);
   const altoAntes = galeria.value.offsetHeight;
-  filtro.value = categoria;
+  filtro.value = origen;
   await nextTick();
   const altoDespues = galeria.value.offsetHeight;
   ctx.add(() => {
@@ -122,13 +127,13 @@ onBeforeUnmount(() => ctx.revert());
 
 <template>
   <div class="filtros" role="group" aria-label="Filtrar proyectos">
-    <button v-for="c in categorias" :key="c" type="button" :aria-pressed="filtro === c" @click="filtrar(c)">{{ c }}</button>
+    <button v-for="f in FILTROS" :key="f.id" type="button" :aria-pressed="filtro === f.id" @click="filtrar(f.id)">{{ f.nombre }}</button>
   </div>
   <ul ref="galeria" class="galeria">
     <!-- Flip mueve la celda y v-aparecer anima la tarjeta: si fueran el mismo elemento, la transición CSS pelearía con GSAP. -->
     <li
       v-for="(proyecto, i) in misProyectos"
-      v-show="filtro === 'Todos' || proyecto.categoria === filtro"
+      v-show="filtro === 'todos' || proyecto.origen === filtro"
       :key="proyecto.id"
       ref="celdas"
       class="celda"

@@ -9,9 +9,8 @@ const fechaColor = [
   {color: '#4CADAD'}
 ];
 const educacion = ref([
-  {fecha: '2025', title: 'Técnico Universitario en Programación', descripcion: 'UTN — Facultad Regional San Rafael. Cursada finalizada en diciembre de 2025; prácticas profesionalizantes realizadas en ReMASA (feb – jun 2026). Incumbencias: desarrollo en distintos lenguajes, análisis y control de sistemas informáticos, operación y programación de computadoras.', enlace:'https://www.frsr.utn.edu.ar/'},
-  {fecha: '2024', title: 'Inicio de la Tecnicatura Universitaria en Programación', descripcion: 'Comienzo de la carrera en la UTN FRSR bajo modalidad a distancia sincrónica, en paralelo a la actividad laboral en soporte de aplicaciones e infraestructura.', enlace:'https://www.frsr.utn.edu.ar/'},
-  {fecha: '2021', title: 'Google IT Support Professional Certificate', descripcion: 'Coursera. Fundamentos de soporte técnico de IT: troubleshooting, redes, sistemas operativos, administración de sistemas y seguridad informática. Base sobre la que se construyó el resto de la carrera.', enlace:'https://www.coursera.org/account/accomplishments/professional-cert/VGEAUBTJ5CA7'},
+  {fecha: '2024 – 2025', title: 'Técnico Universitario en Programación', descripcion: 'UTN — Facultad Regional San Rafael, modalidad a distancia sincrónica, en paralelo al trabajo en soporte de aplicaciones e infraestructura. Cursada finalizada en diciembre de 2025; prácticas profesionalizantes realizadas en ReMASA (feb – jun 2026). Incumbencias: desarrollo en distintos lenguajes, análisis y control de sistemas informáticos, operación y programación de computadoras.'},
+  {fecha: '2021', title: 'Google IT Support Professional Certificate', descripcion: 'Coursera. Fundamentos de soporte técnico de IT: troubleshooting, redes, sistemas operativos, administración de sistemas y seguridad informática. Base sobre la que se construyó el resto de la carrera.', enlace:'https://www.coursera.org/account/accomplishments/professional-cert/VGEAUBTJ5CA7', textoEnlace: 'Ver certificado'},
 ]);
 </script>
 
@@ -21,7 +20,7 @@ const educacion = ref([
         <div class="fecha">{{ item.fecha }}</div>
         <h3 class="title">{{ item.title }}</h3>
         <div class="descripcion">{{ item.descripcion }}</div>
-        <a class="enlace" :href="item.enlace" target="_blank" rel="noopener noreferrer">Saber más</a>
+        <a v-if="item.enlace" class="enlace" :href="item.enlace" target="_blank" rel="noopener noreferrer">{{ item.textoEnlace }}</a>
     </li>
     </ul>
 </template>
