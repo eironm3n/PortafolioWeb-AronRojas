@@ -240,17 +240,18 @@ function entrarRed(evento) {
   border-radius: 50%;
 }
 
+/* El fondo claro queda en los dos temas porque los íconos son oscuros; el brillo toma el acento. */
 .icon-redsocial {
   background-color: aliceblue;
   border-radius: 50%;
   padding: 2px;
-  box-shadow: 0 0 5px rgba(95, 124, 205, 0.934);
+  box-shadow: 0 0 5px color-mix(in srgb, var(--color-acento) 90%, transparent);
   transition: background-color 0.3s, box-shadow 0.3s;
 }
 
 .container-lista a:hover .icon-redsocial {
-  background-color: rgb(28, 41, 52);
-  box-shadow: 0 0 5px rgba(251, 249, 249, 0.934);
+  background-color: var(--color-acento);
+  box-shadow: 0 0 10px var(--color-acento);
 }
 
 .card .residencia {
