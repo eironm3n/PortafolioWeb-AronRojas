@@ -67,15 +67,17 @@ const habilidades = ref([
     ],
   },
   {
-    id: 4, nombre: 'IaC, CI/CD y control de versiones', habilidades: [
+    id: 4, nombre: 'IaC, CI/CD y observabilidad', habilidades: [
       { id: 1, nombre: 'Git', nivel: 'Intermedio', icono: iconGit },
-      { id: 2, nombre: 'GitHub Actions', nivel: 'En formación', icono: null },
-      { id: 3, nombre: 'Terraform', nivel: 'En formación', icono: iconTerraform },
+      { id: 2, nombre: 'GitHub Actions', nivel: 'En proyectos propios', icono: null },
+      { id: 3, nombre: 'Terraform', nivel: 'En proyectos propios', icono: iconTerraform },
+      { id: 4, nombre: 'Prometheus + Grafana', nivel: 'En proyectos propios', icono: null },
     ],
   },
   {
     id: 5, nombre: 'Lenguajes y datos', habilidades: [
       { id: 1, nombre: 'Python', nivel: 'Intermedio', icono: iconPython },
+      { id: 9, nombre: 'FastAPI', nivel: 'En proyectos propios', icono: null },
       { id: 2, nombre: 'SQL', nivel: 'Intermedio', icono: iconSql },
       { id: 3, nombre: 'JavaScript', nivel: 'Básico-intermedio', icono: iconJs },
       { id: 4, nombre: 'Java', nivel: 'Académico', icono: iconJava },
@@ -141,7 +143,7 @@ const habilidades = ref([
   justify-content: center;
   align-items: center;
   gap: 10px;
-  background-color: rgba(241, 245, 243, 0.856);
+  background-color: var(--hoja-tarjeta);
   padding: 0.3em 0.6em;
   border-radius: 8px;
   box-shadow: 0px 4px 12px var(--hoja-resalte);
@@ -156,11 +158,14 @@ const habilidades = ref([
 .skill img {
   width: 35px;
   height: 35px;
+  padding: 3px;
+  border-radius: 6px;
+  background: var(--hoja-icono-fondo);
 }
 
 .skill span {
   font-size: 0.95em;
-  color: #333;
+  color: var(--hoja-tarjeta-titulo);
 }
 
 @media (max-width: 768px) {

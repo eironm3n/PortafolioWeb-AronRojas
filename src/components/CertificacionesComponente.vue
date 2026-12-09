@@ -95,11 +95,11 @@ const grupos = ref([
   display: flex;
   flex-direction: column;
   gap: 2px;
-  background-color: rgba(241, 245, 243, 0.9);
+  background-color: var(--hoja-tarjeta);
   padding: 0.6rem 0.8rem;
   border-radius: 8px;
   box-shadow: 0 4px 12px color-mix(in srgb, var(--hoja-resalte) 55%, transparent);
-  color: #222;
+  color: var(--hoja-tarjeta-titulo);
   transition: background-color 0.3s;
 }
 

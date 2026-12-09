@@ -4,6 +4,9 @@ import { nextTick, onBeforeUnmount, ref } from 'vue';
 import imgPowerBi from '/src/assets/proyectos/powerbi-videojuegos.webp';
 import imgShortlink from '/src/assets/proyectos/shortlink-service.webp';
 
+// origen: 'propio' (hecho por mí de punta a punta) o 'integrador' (integrador de la UTN, en equipo,
+// que continúo de forma individual). proyectoTexto cambia el texto del botón cuando no es una demo.
+const ETIQUETAS = { propio: 'Proyecto propio', integrador: 'Integrador UTN · continuación' };
 const misProyectos = ref([
   {
     id: 6,
@@ -12,9 +15,10 @@ const misProyectos = ref([
     descripcion: 'Servicio en FastAPI construido de punta a punta: contenedor multi-stage no-root, pipeline de CI/CD en GitHub Actions (ruff, mypy, pytest con 95% de cobertura, build, escaneo Trivy, smoke test y publicación en GHCR), observabilidad con Prometheus + Grafana (dashboard aprovisionado) e infraestructura como código con Terraform para AWS Lightsail.',
     stack: 'Python · FastAPI · Docker · GitHub Actions · Trivy · Prometheus · Grafana · Terraform · AWS',
     imagen: imgShortlink,
-    projectoLink: 'https://github.com/eironm3n/shortlink-service/actions',
+    proyectoLink: 'https://github.com/eironm3n/shortlink-service/actions',
+    proyectoTexto: 'Ver pipeline de CI',
     githubLink: 'https://github.com/eironm3n/shortlink-service',
-    estado: 'publicado',
+    origen: 'propio',
   },
   {
     id: 7,
@@ -22,9 +26,9 @@ const misProyectos = ref([
     titulo: 'OpenCaption Live — subtítulos en vivo (2026)',
     descripcion: 'Transcripción y traducción simultánea en tiempo real para conferencias, open source. Nació como propuesta para la Vibeathon de Nerdearla 2026; lo terminé después y lo publiqué como proyecto independiente. Ingesta de audio en vivo por WebSocket, múltiples sesiones concurrentes, exportación de subtítulos (SRT/VTT/texto) y overlay para OBS/vMix. Por defecto corre 100% local, sin API keys ni costo (Whisper + Argos Translate u Ollama); Gemini Live API como motor opcional.',
     stack: 'Python · FastAPI · WebSockets · Whisper · Argos/Ollama · Docker',
-    projectoLink: '',
+    proyectoLink: '',
     githubLink: 'https://github.com/eironm3n/vibeathon-live-captions',
-    estado: 'publicado',
+    origen: 'propio',
   },
   {
     id: 4,
@@ -33,9 +37,9 @@ const misProyectos = ref([
     descripcion: 'Proyecto de datos completo: ETL y limpieza con Power Query, modelado en esquema estrella, métricas y KPIs con DAX, y un dashboard interactivo sobre ventas por género, plataforma, región y editor.',
     stack: 'Power BI · Power Query · DAX',
     imagen: imgPowerBi,
-    projectoLink: '',
+    proyectoLink: '',
     githubLink: 'https://github.com/eironm3n/Proyectos-Power-Bi/tree/main/Hist%C3%B3rico_videojuegos',
-    estado: 'publicado',
+    origen: 'propio',
   },
   {
     id: 1,
@@ -43,9 +47,9 @@ const misProyectos = ref([
     titulo: 'Verdísimo — E-commerce fullstack (2025 – 2026)',
     descripcion: 'Tienda online con catálogo, categorías, carrito, usuarios con autenticación JWT y checkout con Mercado Pago. Parte del proyecto integrador del 4.º semestre (equipo Código Enigma, UTN FRSR, 2025), que continúo de forma individual: migración de Angular 19 a 21 (control flow y nuevo build system), dependencias sin vulnerabilidades conocidas y clave de firma JWT obligatoria en producción.',
     stack: 'Angular 21 · Nebular · Flask · SQLAlchemy · MySQL · JWT · Mercado Pago',
-    projectoLink: '',
+    proyectoLink: '',
     githubLink: 'https://github.com/eironm3n/integrador-4to-semestre-ecommerce',
-    estado: 'publicado',
+    origen: 'integrador',
   },
   {
     id: 2,
@@ -53,9 +57,9 @@ const misProyectos = ref([
     titulo: 'Estacionamiento — API REST con Flask (2025)',
     descripcion: 'Sistema web para el cobro de estacionamiento por tiempo de permanencia. API REST en Flask con arquitectura en capas (controllers / models / repositories / services), persistencia con SQLAlchemy sobre SQLite y documentación con Swagger UI (Flask-RESTX). Toma como base el proyecto integrador del 3.º semestre (equipo Código Enigma, UTN FRSR, 2025), que continúo de forma individual: dependencias actualizadas sin vulnerabilidades conocidas y documentación técnica corregida.',
     stack: 'Python · Flask · Flask-RESTX · SQLAlchemy · SQLite · Swagger',
-    projectoLink: '',
+    proyectoLink: '',
     githubLink: 'https://github.com/eironm3n/integrador-3er-semestre-estacionamiento',
-    estado: 'publicado',
+    origen: 'integrador',
   },
   {
     id: 3,
@@ -63,9 +67,9 @@ const misProyectos = ref([
     titulo: 'Ruleta del Casino — Java (2024)',
     descripcion: 'Juego de escritorio con ventanas de diálogo que simula una ruleta con apuestas a número (35:1), a color (1:1) y combinadas, validación de apuestas, RNG y gestión del saldo de fichas. Toma como base el proyecto integrador del 2.º semestre (equipo Código Enigma, UTN FRSR, 2024), que mantengo de forma individual con documentación propia.',
     stack: 'Java SE · Swing (JOptionPane) · Ant',
-    projectoLink: '',
+    proyectoLink: '',
     githubLink: 'https://github.com/eironm3n/integrador-2do-semestre-ruleta-java',
-    estado: 'publicado',
+    origen: 'integrador',
   },
 ]);
 
@@ -131,16 +135,18 @@ onBeforeUnmount(() => ctx.revert());
     >
       <article class="proyecto" v-aparecer="{ efecto: 'subir', retraso: (i % 3) * 120 }">
         <img v-if="proyecto.imagen" :src="proyecto.imagen" :alt="`Captura del proyecto ${proyecto.titulo}`">
-        <div v-else class="proyecto-sinimg">{{ proyecto.stack }}</div>
+        <!-- Sin captura: el nombre y la categoría (el stack ya está abajo, no se repite). -->
+        <div v-else class="proyecto-sinimg" aria-hidden="true">
+          <span class="sinimg-nombre">{{ proyecto.titulo.split(' — ')[0] }}</span>
+          <span class="sinimg-categoria">{{ proyecto.categoria }}</span>
+        </div>
         <div class="proyecto-info">
-          <span class="badge" :class="proyecto.estado === 'publicado' ? 'badge-ok' : 'badge-wip'">
-            {{ proyecto.estado }}
-          </span>
+          <span class="badge" :class="`badge-${proyecto.origen}`">{{ ETIQUETAS[proyecto.origen] }}</span>
           <h3>{{ proyecto.titulo }}</h3>
           <p>{{ proyecto.descripcion }}</p>
           <p class="stack">{{ proyecto.stack }}</p>
           <div class="proyecto-links">
-            <a v-if="proyecto.projectoLink" :href="proyecto.projectoLink" class="btn-ver-mas" target="_blank" rel="noopener noreferrer">Ver proyecto</a>
+            <a v-if="proyecto.proyectoLink" :href="proyecto.proyectoLink" class="btn-ver-mas" target="_blank" rel="noopener noreferrer">{{ proyecto.proyectoTexto ?? 'Ver proyecto' }}</a>
             <a v-if="proyecto.githubLink" :href="proyecto.githubLink" class="github-link" target="_blank" rel="noopener noreferrer">Ver código en GitHub</a>
           </div>
         </div>
@@ -210,10 +216,10 @@ onBeforeUnmount(() => ctx.revert());
   display: flex;
   flex-direction: column;
   width: 100%;
-  border: 2px solid #ddd;
+  border: 2px solid var(--hoja-tarjeta-borde);
   border-radius: 8px;
   overflow: hidden;
-  background-color: #f9f9f9;
+  background-color: var(--hoja-tarjeta);
 }
 
 .proyecto img {
@@ -225,15 +231,28 @@ onBeforeUnmount(() => ctx.revert());
 
 .proyecto-sinimg {
   display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
   align-items: center;
   justify-content: center;
   height: 160px;
   background: var(--hoja-miniatura);
   color: var(--hoja-miniatura-texto);
-  font-weight: 700;
-  letter-spacing: 0.5px;
   padding: 0 1rem;
   text-align: center;
+}
+
+.sinimg-nombre {
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.sinimg-categoria {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.85;
 }
 
 .proyecto-info {
@@ -251,19 +270,20 @@ onBeforeUnmount(() => ctx.revert());
   margin-bottom: 8px;
 }
 
-.badge-ok { background: #cdeccd; color: #1b5e20; }
-.badge-wip { background: #ffe0b2; color: #8a4b00; }
+/* Fondo propio en los dos temas: se leen igual sobre la tarjeta clara u oscura. */
+.badge-propio { background: #cdeccd; color: #1b5e20; }
+.badge-integrador { background: #dfe6f5; color: #23395d; }
 
 .proyecto-info h3 {
   margin: 6px 0;
   font-size: 1.2em;
-  color: #333;
+  color: var(--hoja-tarjeta-titulo);
 }
 
 .proyecto-info p {
   margin: 8px 0;
   font-size: 0.95em;
-  color: #666;
+  color: var(--hoja-tarjeta-texto);
 }
 
 .stack {
@@ -293,7 +313,7 @@ onBeforeUnmount(() => ctx.revert());
 }
 
 .proyecto-links .github-link {
-  color: #333;
+  color: var(--hoja-tarjeta-titulo);
   text-decoration: none;
   font-size: 0.9em;
 }
